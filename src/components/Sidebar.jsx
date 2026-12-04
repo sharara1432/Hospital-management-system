@@ -9,10 +9,10 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 export default function Sidebar() {
   return (
-    <aside className="w-60 min-h-screen bg-green-100 shadow-md p-4">
+    <aside className="w-64 shrink-0 h-full overflow-y-auto bg-green-100 shadow-md p-4">
       <h3 className="text-2xl font-bold mb-5">Main</h3>
       <div className="flex gap-3 flex-col text-gray-500 ">
-        <NavLink to="/" end className="hover:text-green-600">
+        <NavLink to="/"end className="hover:text-green-600">
           <FontAwesomeIcon icon={faGauge} />
           Dashboard
         </NavLink>
