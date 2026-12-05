@@ -20,15 +20,15 @@ function Navbar() {
       <div className="items-center gap-6 flex ml-5">
         <button className="text-xl">
           <FontAwesomeIcon icon={faMoon} className="text-green-700
-           hover:text-green-600 transition-transform duration-300 hover:rotate-12 cursor-pointer" />
+           hover:text-green-600 transition-transform duration-300 hover:scale-125 cursor-pointer" />
         </button>
         <button className="text-1xl">
           <FontAwesomeIcon icon={faBell} className="text-green-700
-          hover:text-green-600 transition-transform duration-300 hover:rotate-12 cursor-pointer" />
+          hover:text-green-600 transition-transform duration-300 hover:scale-125 cursor-pointer" />
         </button>
         <button className="text-1xl">
           <FontAwesomeIcon icon={faUser} className="text-green-700
-          hover:text-green-600 transition-transform duration-300 hover:rotate-12 cursor-pointer" />
+          hover:text-green-600 transition-transform duration-300 hover:scale-125 cursor-pointer" />
         </button>
       </div>
     </nav>
