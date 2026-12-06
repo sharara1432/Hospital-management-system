@@ -37,13 +37,13 @@ export default function Sidebar({open}) {
     setOpenMenu(openMenu === menu ? "" : menu);
   };
   return (
-    <aside className={`${open ? "w-64 p-4": "w-0 p-0"} shrink-0 h-full overflow-y-auto overflow-x-hidden bg-green-100 shadow-md rounded-lg` }>
+    <aside className={`${open ? "w-64 p-4": "w-0 p-0"} shrink-0 h-full overflow-y-auto overflow-x-hidden bg-white shadow-md rounded-lg` }>
       <h3 className="text-2xl font-bold mb-5">Main</h3>
       <div className="flex gap-3 flex-col text-gray-500 ">
         <NavLink
           to="/"
           end
-          className="hover:text-green-700 hover:bg-green-50 rounded-lg p-1 
+          className="hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1 
           cursor-pointer gap-3 flex items-center"
         >
           <FontAwesomeIcon icon={faGauge} />
@@ -54,7 +54,7 @@ export default function Sidebar({open}) {
           <li>
             <div
               onClick={() => togleMenu("hospital")}
-              className="flex items-center hover:text-green-700 hover:bg-green-50 rounded-lg p-1
+              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -68,42 +68,42 @@ export default function Sidebar({open}) {
                 <li>
                   <NavLink
                     to="/doctors"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserDoctor} />
                     Doctors
                   </NavLink>
                   <NavLink
                     to="/patients"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUsers} />
                     Patients
                   </NavLink>
                   <NavLink
                     to="/appointments"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faCalendarCheck} />
                     Appointments
                   </NavLink>
                   <NavLink
                     to="/departments"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faBuilding} />
                     Departments
                   </NavLink>
                   <NavLink
                     to="/doctorschedule"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faCalendarDays} />
                     DoctorSchedule
                   </NavLink>
                   <NavLink
                     to="/nurses"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserNurse} />
                    Nurses
@@ -117,7 +117,7 @@ export default function Sidebar({open}) {
              <li>
             <div
               onClick={() => togleMenu("medical")}
-              className="flex items-center hover:text-green-700 hover:bg-green-50 rounded-lg p-1
+              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -131,21 +131,21 @@ export default function Sidebar({open}) {
                 <li>
                   <NavLink
                     to="/medicalrecords"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faFileMedical} />
                     MedicalRecords
                   </NavLink>
                   <NavLink
                     to="/pharmacy"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faCapsules} />
                     Pharmacy
                   </NavLink>
                   <NavLink
                     to="/laboratory"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faFlask} />
                     Laboratory
@@ -160,7 +160,7 @@ export default function Sidebar({open}) {
              <li>
             <div
               onClick={() => togleMenu("hospitalResourcs")}
-              className="flex items-center hover:text-green-700 hover:bg-green-50 rounded-lg p-1
+              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -174,14 +174,14 @@ export default function Sidebar({open}) {
                 <li>
                   <NavLink
                     to="/bedmanagement"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faBed} />
                     BedManagement
                   </NavLink>
                   <NavLink
                     to="/wards"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faHospital} />
                     Wards
@@ -196,7 +196,7 @@ export default function Sidebar({open}) {
              <li>
             <div
               onClick={() => togleMenu("humanresources")}
-              className="flex items-center hover:text-green-700 hover:bg-green-50 rounded-lg p-1
+              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -210,35 +210,35 @@ export default function Sidebar({open}) {
                 <li>
                   <NavLink
                     to="/users"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUsers} />
                     Users
                   </NavLink>
                   <NavLink
                     to="/admin"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserShield} />
                     Admin
                   </NavLink>
                   <NavLink
                     to="/doctors"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserDoctor} />
-                    Dcorors
+                    Doctors
                   </NavLink>
                   <NavLink
                     to="/nurses"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserNurse} />
                     Nurses
                   </NavLink>
                   <NavLink
                     to="/receptionists"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faHeadset} />
                     Receptionists
@@ -253,7 +253,7 @@ export default function Sidebar({open}) {
              <li>
             <div
               onClick={() => togleMenu("Communication")}
-              className="flex items-center hover:text-green-700 hover:bg-green-50 rounded-lg p-1
+              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -267,21 +267,21 @@ export default function Sidebar({open}) {
                 <li>
                   <NavLink
                     to="/chat"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faComment} />
                     Chat
                   </NavLink>
                   <NavLink
                     to="/email"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faEnvelope} />
                     Email
                   </NavLink>
                   <NavLink
                     to="/notifications"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faBell} />
                     Notifications
@@ -296,7 +296,7 @@ export default function Sidebar({open}) {
              <li>
             <div
               onClick={() => togleMenu("Finance")}
-              className="flex items-center hover:text-green-700 hover:bg-green-50 rounded-lg p-1
+              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -310,21 +310,21 @@ export default function Sidebar({open}) {
                 <li>
                   <NavLink
                     to="/invoice"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faFileInvoice} />
                     Invoice
                   </NavLink>
                   <NavLink
                     to="/billing"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faReceipt} />
                     Billing
                   </NavLink>
                   <NavLink
                     to="/payment"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faCreditCard} />
                     Payment
@@ -339,7 +339,7 @@ export default function Sidebar({open}) {
              <li>
             <div
               onClick={() => togleMenu("Report")}
-              className="flex items-center hover:text-green-700 hover:bg-green-50 rounded-lg p-1
+              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -353,21 +353,21 @@ export default function Sidebar({open}) {
                 <li>
                   <NavLink
                     to="/reports"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faFileLines} />
                     Reports
                   </NavLink>
                   <NavLink
                     to="/account"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserCircle} />
                     Account
                   </NavLink>
                   <NavLink
                     to="/settings"
-                    className="hover:text-green-700 flex gap-2 rounded-lg hover:bg-green-50 p-1"
+                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faGear} />
                     Settings

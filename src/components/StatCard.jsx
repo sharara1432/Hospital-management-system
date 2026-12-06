@@ -1,15 +1,15 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-export default function StatCard({titel, count , icon, color}) {
+export default function StatCard({titel, count , icon, color, iconColor}) {
   return (
-    <div className='flex items-center bg-green-100 hover:bg-green-300 cursor-pointer shadow-md rounded-lg p-2'>
+    <div className='flex items-center bg-white hover:bg-gray-100 cursor-pointer shadow-md rounded-lg p-2'>
        <div>
         <h3 className='text-gray-500' >{titel}</h3>
         <h2 className='text-2xl font-bold '>{count}</h2>
        </div>
-       <div className={`${color} p-6 ml-12 rounded-2xl`}>
+       <div className={`${color} p-6 ml-4 rounded-full`}>
        <FontAwesomeIcon icon={icon} 
-       className="text-green-900 text-1xl"
+       className={`text-2xl ${iconColor}`}
        />
        </div>
     </div>

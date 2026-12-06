@@ -10,6 +10,7 @@ export default function Dashbord() {
         count={card.count}
         icon={card.icon}
         color={card.color}
+        iconColor={card.iconColor}
         />))}
     </div>
   )
