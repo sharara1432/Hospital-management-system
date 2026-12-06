@@ -37,7 +37,7 @@ export default function Sidebar({open}) {
     setOpenMenu(openMenu === menu ? "" : menu);
   };
   return (
-    <aside className={'${open ? "w-64 p-4": "w-0 p-0"} shrink-0 h-full overflow-y-auto overflow-x-hidden bg-green-100 shadow-md p-4 rounded-lg' }>
+    <aside className={`${open ? "w-64 p-4": "w-0 p-0"} shrink-0 h-full overflow-y-auto overflow-x-hidden bg-green-100 shadow-md rounded-lg` }>
       <h3 className="text-2xl font-bold mb-5">Main</h3>
       <div className="flex gap-3 flex-col text-gray-500 ">
         <NavLink
