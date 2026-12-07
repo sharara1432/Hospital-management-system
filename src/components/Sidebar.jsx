@@ -4,6 +4,7 @@ import { NavLink } from "react-router";
 import profile from "../assets/profile.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faXmark,
   faGauge,
   faUserDoctor,
   faUsers,
@@ -51,16 +52,16 @@ export default function Sidebar({ open }) {
           end
           className="hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1 
           cursor-pointer gap-3 flex items-center"
-        >
-          <FontAwesomeIcon icon={faGauge} />
-          Dashboard
-        </NavLink>
-        {/*Hospital Menagement */}
-        <ul className="space-y-2">
-          <li>
-            <div
-              onClick={() => togleMenu("hospital")}
-              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
+          >
+            <FontAwesomeIcon icon={faGauge} />
+            Dashboard
+          </NavLink>
+          {/*Hospital Menagement */}
+          <ul className="space-y-2">
+            <li>
+              <div
+                onClick={() => togleMenu("hospital")}
+                className="flex items-center justify-between whitespace-nowrap hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
               <div className="flex items-center gap-3 whitespace-nowrap">
@@ -297,7 +298,7 @@ export default function Sidebar({ open }) {
             )}
           </li>
 
-          {/*Finance */}
+            {/*Finance */}
 
           <li>
             <div
