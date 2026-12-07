@@ -1,6 +1,7 @@
 import react, { useState } from "react";
 import React from "react";
 import { NavLink } from "react-router";
+import profile from "../assets/profile.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faGauge,
@@ -31,13 +32,18 @@ import {
   faFileLines,
 } from "@fortawesome/free-solid-svg-icons";
 
-export default function Sidebar({open}) {
+export default function Sidebar({ open }) {
   const [openMenu, setOpenMenu] = useState("");
   const togleMenu = (menu) => {
     setOpenMenu(openMenu === menu ? "" : menu);
   };
   return (
-    <aside className={`${open ? "w-64 p-4": "w-0 p-0"} shrink-0 h-full overflow-y-auto overflow-x-hidden bg-white shadow-md rounded-lg` }>
+    <aside
+      className={`${open ? "w-64 p-4" : "w-0 p-0"} shrink-0 h-full 
+    overflow-y-auto overflow-x-hidden bg-white shadow-md rounded-lg 
+    flex flex-col
+    `}
+    >
       <h3 className="text-2xl font-bold mb-5">Main</h3>
       <div className="flex gap-3 flex-col text-gray-500 ">
         <NavLink
@@ -57,11 +63,11 @@ export default function Sidebar({open}) {
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
             cursor-pointer"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 whitespace-nowrap">
                 <FontAwesomeIcon icon={faHospital} />
                 Hospital Menagement
               </div>
-              <FontAwesomeIcon icon={faChevronDown} />
+              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "hospital" && (
               <ul className="ml-4 mt-2 space-y-1">
@@ -106,15 +112,15 @@ export default function Sidebar({open}) {
                     className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
                   >
                     <FontAwesomeIcon icon={faUserNurse} />
-                   Nurses
+                    Nurses
                   </NavLink>
                 </li>
               </ul>
             )}
           </li>
-           {/* Medical Services */}
+          {/* Medical Services */}
 
-             <li>
+          <li>
             <div
               onClick={() => togleMenu("medical")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
@@ -124,7 +130,7 @@ export default function Sidebar({open}) {
                 <FontAwesomeIcon icon={faFlask} />
                 Medical Services
               </div>
-              <FontAwesomeIcon icon={faChevronDown} />
+              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "medical" && (
               <ul className="ml-4 mt-2 space-y-1">
@@ -154,10 +160,10 @@ export default function Sidebar({open}) {
               </ul>
             )}
           </li>
-          
+
           {/* Hospital Resources */}
 
-             <li>
+          <li>
             <div
               onClick={() => togleMenu("hospitalResourcs")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
@@ -167,7 +173,7 @@ export default function Sidebar({open}) {
                 <FontAwesomeIcon icon={faHospital} />
                 Hospital Resources
               </div>
-              <FontAwesomeIcon icon={faChevronDown} />
+              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "hospitalResourcs" && (
               <ul className="ml-4 mt-2 space-y-1">
@@ -191,9 +197,9 @@ export default function Sidebar({open}) {
             )}
           </li>
 
-           {/* Human Resources */}
+          {/* Human Resources */}
 
-             <li>
+          <li>
             <div
               onClick={() => togleMenu("humanresources")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
@@ -203,7 +209,7 @@ export default function Sidebar({open}) {
                 <FontAwesomeIcon icon={faUsers} />
                 Human Resources
               </div>
-              <FontAwesomeIcon icon={faChevronDown} />
+              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "humanresources" && (
               <ul className="ml-4 mt-2 space-y-1">
@@ -248,9 +254,9 @@ export default function Sidebar({open}) {
             )}
           </li>
 
-           {/*Communication */}
+          {/*Communication */}
 
-             <li>
+          <li>
             <div
               onClick={() => togleMenu("Communication")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
@@ -260,7 +266,7 @@ export default function Sidebar({open}) {
                 <FontAwesomeIcon icon={faCommentAlt} />
                 Communication
               </div>
-              <FontAwesomeIcon icon={faChevronDown} />
+              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "Communication" && (
               <ul className="ml-4 mt-2 space-y-1">
@@ -293,7 +299,7 @@ export default function Sidebar({open}) {
 
           {/*Finance */}
 
-             <li>
+          <li>
             <div
               onClick={() => togleMenu("Finance")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
@@ -303,7 +309,7 @@ export default function Sidebar({open}) {
                 <FontAwesomeIcon icon={faMoneyBill1Wave} />
                 Finance
               </div>
-              <FontAwesomeIcon icon={faChevronDown} />
+              <FontAwesomeIcon icon={faChevronDown} className="text-sm"/>
             </div>
             {openMenu === "Finance" && (
               <ul className="ml-4 mt-2 space-y-1">
@@ -334,9 +340,9 @@ export default function Sidebar({open}) {
             )}
           </li>
 
-           {/*Reports */}
+          {/*Reports */}
 
-             <li>
+          <li>
             <div
               onClick={() => togleMenu("Report")}
               className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
@@ -346,7 +352,7 @@ export default function Sidebar({open}) {
                 <FontAwesomeIcon icon={faFileLines} />
                 Reports
               </div>
-              <FontAwesomeIcon icon={faChevronDown} />
+              <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
             </div>
             {openMenu === "Report" && (
               <ul className="ml-4 mt-2 space-y-1">
@@ -378,6 +384,24 @@ export default function Sidebar({open}) {
           </li>
         </ul>
       </div>
+      <div className="mt-auto border-t p-3">
+        {/* User Profile */}
+        <div className="flex items-center rounded-lg shadow-gray-600 p-2 justify-between bg-gray-100">
+          <div>
+            <img src={profile} alt="profile"
+            className="w-10 h-10 rounded-full object-cover"
+            />
+          </div>
+          <div>
+            <h3 className="font-bold ml-2 whitespace-nowrap">Sharara Naderi</h3>
+            <h4 className="text-gray-400 ml-2">Admin</h4>
+          </div>
+          <div>
+            <FontAwesomeIcon icon={faChevronDown}
+            className="text-gray-400 text-sm cursor-pointer"/>
+          </div>
+        </div>
+        </div>
     </aside>
   );
 }
