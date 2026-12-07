@@ -6,10 +6,12 @@ import cards from "../data/DashData";
 export default function Dashbord() {
   return (
     <>
-      <SEO
-        title="Dashboard"
-        description="NEWLIFE Hospital Management System dashboard"
-      />
+      {/*
+    <SEO
+    title="Dashboard"
+    description="NEWLIFE Hospital Management System dashboard"
+    />
+    */}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {cards.map((card) => (
