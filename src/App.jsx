@@ -1,15 +1,13 @@
-import React from 'react'
-import {BrowserRouter} from 'react-router'
-import Navbar from './components/Navbar.jsx'
-import Sidebar from './components/Sidebar.jsx'
+import React, { useState } from "react";
+import { BrowserRouter } from "react-router";
+import Layout from "./components/Layout.jsx";
 export default function App() {
+  const [open, setOpen] = useState(true);
   return (
     <>
-    <BrowserRouter>
-     <Navbar/>
-    <Sidebar/>
-    </BrowserRouter>
-   
+      <BrowserRouter>
+       <Layout />
+      </BrowserRouter>
     </>
-  )
+  );
 }
