@@ -387,19 +387,19 @@ export default function Sidebar({ open }) {
       </div>
       <div className="mt-auto border-t p-3">
         {/* User Profile */}
-        <div className="flex items-center rounded-lg shadow-gray-600 p-2 justify-between bg-gray-100">
+        <div className="flex items-center rounded-lg shadow-gray-600 p-2 justify-between bg-gray-100 w-full min-w-0 gap-1">
           <div>
             <img src={profile} alt="profile"
-            className="w-10 h-10 rounded-full object-cover"
+            className="w-10 h-10 rounded-full object-cover shrink-0"
             />
           </div>
-          <div>
-            <h3 className="font-bold ml-2 whitespace-nowrap">Sharara Naderi</h3>
-            <h4 className="text-gray-400 ml-2">Admin</h4>
+          <div className="flex-1 min-w-0">
+            <h3 className="font-bold ml-2 whitespace-nowrap text-sm md:text-base">Sharara Naderi</h3>
+            <h4 className="text-gray-400 ml-2 text-sm">Admin</h4>
           </div>
           <div>
             <FontAwesomeIcon icon={faChevronDown}
-            className="text-gray-400 text-sm cursor-pointer"/>
+            className="text-gray-400 text-sm cursor-pointer shrink-0"/>
           </div>
         </div>
         </div>
