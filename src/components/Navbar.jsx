@@ -7,7 +7,7 @@ function Navbar({setOpen}) {
   return (
     <nav className="w-full bg-blue-500 h-15 shadow-md text-center items-center flex rounded-lg">
       <div className="flex gap-2 items-center">
-        <img src={logo} alt="Hospital logo" className="w-20 h-20" />
+        <img src={logo} alt="Hospital logo" className="w-20 h-20 ml-4" />
         <h2 className="text-2xl font-bold text-white">NEWLIFE</h2>
       </div>
       <div className="text-white ml-4">
