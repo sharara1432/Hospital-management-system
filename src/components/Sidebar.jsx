@@ -1,7 +1,9 @@
-import react, { useState } from "react";
-import React from "react";
+
+import { useState } from "react";
 import { NavLink } from "react-router";
+import profile from "../assets/profile.jpg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import {
   faGauge,
   faUserDoctor,
@@ -29,354 +31,285 @@ import {
   faGear,
   faUserCircle,
   faFileLines,
+  faDroplet,
 } from "@fortawesome/free-solid-svg-icons";
 
-export default function Sidebar({open}) {
+export default function Sidebar({ open, setOpen }) {
   const [openMenu, setOpenMenu] = useState("");
-  const togleMenu = (menu) => {
+
+  const toggleMenu = (menu) => {
     setOpenMenu(openMenu === menu ? "" : menu);
   };
+
+  const linkClass =
+    "hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-2 whitespace-nowrap";
+
   return (
-    <aside className={`${open ? "w-64 p-4": "w-0 p-0"} shrink-0 h-full overflow-y-auto overflow-x-hidden bg-white shadow-md rounded-lg` }>
+    <aside
+      className={`${
+        open ? "w-64 p-4" : "w-0 p-0"
+      } shrink-0 h-full overflow-y-auto overflow-x-hidden bg-white shadow-md rounded-lg flex flex-col transition-all duration-300`}
+    >
       <h3 className="text-2xl font-bold mb-5">Main</h3>
-      <div className="flex gap-3 flex-col text-gray-500 ">
-        <NavLink
-          to="/"
-          end
-          className="hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1 
-          cursor-pointer gap-3 flex items-center"
-        >
+
+      <div className="flex flex-col gap-3 text-gray-500">
+
+        <NavLink to="/" end className={linkClass}>
           <FontAwesomeIcon icon={faGauge} />
           Dashboard
         </NavLink>
-        {/*Hospital Menagement */}
+
         <ul className="space-y-2">
+
+          {/* Hospital Management */}
           <li>
             <div
-              onClick={() => togleMenu("hospital")}
-              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
-            cursor-pointer"
+              onClick={() => toggleMenu("hospital")}
+              className="flex items-center justify-between cursor-pointer hover:text-blue-400 hover:bg-gray-100 rounded-lg p-2"
             >
-              <div className="flex items-center gap-3">
+              <span className="flex items-center gap-4 whitespace-nowrap">
                 <FontAwesomeIcon icon={faHospital} />
-                Hospital Menagement
-              </div>
+                Hospital Management
+              </span>
               <FontAwesomeIcon icon={faChevronDown} />
             </div>
+
             {openMenu === "hospital" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
-                  <NavLink
-                    to="/doctors"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faUserDoctor} />
-                    Doctors
+                  <NavLink to="/doctors" className={linkClass}>
+                    <FontAwesomeIcon icon={faUserDoctor} /> Doctors
                   </NavLink>
-                  <NavLink
-                    to="/patients"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faUsers} />
-                    Patients
+                  <NavLink to="/patients" className={linkClass}>
+                    <FontAwesomeIcon icon={faUsers} /> Patients
                   </NavLink>
-                  <NavLink
-                    to="/appointments"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faCalendarCheck} />
-                    Appointments
+                  <NavLink to="/appointments" className={linkClass}>
+                    <FontAwesomeIcon icon={faCalendarCheck} /> Appointments
                   </NavLink>
-                  <NavLink
-                    to="/departments"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faBuilding} />
-                    Departments
+                  <NavLink to="/departments" className={linkClass}>
+                    <FontAwesomeIcon icon={faBuilding} /> Departments
                   </NavLink>
-                  <NavLink
-                    to="/doctorschedule"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faCalendarDays} />
-                    DoctorSchedule
+                  <NavLink to="/doctorschedule" className={linkClass}>
+                    <FontAwesomeIcon icon={faCalendarDays} /> Doctor Schedule
                   </NavLink>
-                  <NavLink
-                    to="/nurses"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faUserNurse} />
-                   Nurses
+                  <NavLink to="/nurses" className={linkClass}>
+                    <FontAwesomeIcon icon={faUserNurse} /> Nurses
                   </NavLink>
                 </li>
               </ul>
             )}
           </li>
-           {/* Medical Services */}
 
-             <li>
+          {/* Medical Services */}
+          <li>
             <div
-              onClick={() => togleMenu("medical")}
-              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
-            cursor-pointer"
+              onClick={() => toggleMenu("medical")}
+              className="flex items-center justify-between cursor-pointer hover:text-blue-400 hover:bg-gray-100 rounded-lg p-2"
             >
-              <div className="flex items-center gap-3">
+              <span className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faFlask} />
                 Medical Services
-              </div>
+              </span>
               <FontAwesomeIcon icon={faChevronDown} />
             </div>
+
             {openMenu === "medical" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
-                  <NavLink
-                    to="/medicalrecords"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faFileMedical} />
-                    MedicalRecords
+                  <NavLink to="/medicalrecords" className={linkClass}>
+                    <FontAwesomeIcon icon={faFileMedical} /> Medical Records
                   </NavLink>
-                  <NavLink
-                    to="/pharmacy"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faCapsules} />
-                    Pharmacy
+                  <NavLink to="/pharmacy" className={linkClass}>
+                    <FontAwesomeIcon icon={faCapsules} /> Pharmacy
                   </NavLink>
-                  <NavLink
-                    to="/laboratory"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faFlask} />
-                    Laboratory
+                  <NavLink to="/laboratory" className={linkClass}>
+                    <FontAwesomeIcon icon={faFlask} /> Laboratory
+                  </NavLink>
+                  <NavLink to="/bloodbank" className={linkClass}>
+                    <FontAwesomeIcon icon={faDroplet} /> Blood Bank
                   </NavLink>
                 </li>
               </ul>
             )}
           </li>
-          
-          {/* Hospital Resources */}
 
-             <li>
+          {/* Hospital Resources */}
+          <li>
             <div
-              onClick={() => togleMenu("hospitalResourcs")}
-              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
-            cursor-pointer"
+              onClick={() => toggleMenu("hospitalResources")}
+              className="flex items-center justify-between cursor-pointer hover:text-blue-400 hover:bg-gray-100 rounded-lg p-2"
             >
-              <div className="flex items-center gap-3">
+              <span className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faHospital} />
                 Hospital Resources
-              </div>
+              </span>
               <FontAwesomeIcon icon={faChevronDown} />
             </div>
-            {openMenu === "hospitalResourcs" && (
-              <ul className="ml-4 mt-2 space-y-1">
+
+            {openMenu === "hospitalResources" && (
+              <ul className="mt-2 space-y-1">
                 <li>
-                  <NavLink
-                    to="/bedmanagement"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faBed} />
-                    BedManagement
+                  <NavLink to="/bedmanagement" className={linkClass}>
+                    <FontAwesomeIcon icon={faBed} /> Bed Management
                   </NavLink>
-                  <NavLink
-                    to="/wards"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faHospital} />
-                    Wards
+                  <NavLink to="/wards" className={linkClass}>
+                    <FontAwesomeIcon icon={faHospital} /> Wards
                   </NavLink>
                 </li>
               </ul>
             )}
           </li>
 
-           {/* Human Resources */}
-
-             <li>
+          {/* Human Resources */}
+          <li>
             <div
-              onClick={() => togleMenu("humanresources")}
-              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
-            cursor-pointer"
+              onClick={() => toggleMenu("humanresources")}
+              className="flex items-center justify-between cursor-pointer hover:text-blue-400 hover:bg-gray-100 rounded-lg p-2"
             >
-              <div className="flex items-center gap-3">
+              <span className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faUsers} />
                 Human Resources
-              </div>
+              </span>
               <FontAwesomeIcon icon={faChevronDown} />
             </div>
+
             {openMenu === "humanresources" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
-                  <NavLink
-                    to="/users"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faUsers} />
-                    Users
+                  <NavLink to="/users" className={linkClass}>
+                    <FontAwesomeIcon icon={faUsers} /> Users
                   </NavLink>
-                  <NavLink
-                    to="/admin"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faUserShield} />
-                    Admin
+                  <NavLink to="/admin" className={linkClass}>
+                    <FontAwesomeIcon icon={faUserShield} /> Admin
                   </NavLink>
-                  <NavLink
-                    to="/doctors"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faUserDoctor} />
-                    Doctors
+                  <NavLink to="/doctors" className={linkClass}>
+                    <FontAwesomeIcon icon={faUserDoctor} /> Doctors
                   </NavLink>
-                  <NavLink
-                    to="/nurses"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faUserNurse} />
-                    Nurses
+                  <NavLink to="/nurses" className={linkClass}>
+                    <FontAwesomeIcon icon={faUserNurse} /> Nurses
                   </NavLink>
-                  <NavLink
-                    to="/receptionists"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faHeadset} />
-                    Receptionists
+                  <NavLink to="/receptionists" className={linkClass}>
+                    <FontAwesomeIcon icon={faHeadset} /> Receptionists
                   </NavLink>
                 </li>
               </ul>
             )}
           </li>
 
-           {/*Communication */}
-
-             <li>
+          {/* Communication */}
+          <li>
             <div
-              onClick={() => togleMenu("Communication")}
-              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
-            cursor-pointer"
+              onClick={() => toggleMenu("Communication")}
+              className="flex items-center justify-between cursor-pointer hover:text-blue-400 hover:bg-gray-100 rounded-lg p-2"
             >
-              <div className="flex items-center gap-3">
+              <span className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faCommentAlt} />
                 Communication
-              </div>
+              </span>
               <FontAwesomeIcon icon={faChevronDown} />
             </div>
+
             {openMenu === "Communication" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
-                  <NavLink
-                    to="/chat"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faComment} />
-                    Chat
+                  <NavLink to="/chat" className={linkClass}>
+                    <FontAwesomeIcon icon={faComment} /> Chat
                   </NavLink>
-                  <NavLink
-                    to="/email"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faEnvelope} />
-                    Email
+                  <NavLink to="/email" className={linkClass}>
+                    <FontAwesomeIcon icon={faEnvelope} /> Email
                   </NavLink>
-                  <NavLink
-                    to="/notifications"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faBell} />
-                    Notifications
+                  <NavLink to="/notifications" className={linkClass}>
+                    <FontAwesomeIcon icon={faBell} /> Notifications
                   </NavLink>
                 </li>
               </ul>
             )}
           </li>
 
-          {/*Finance */}
-
-             <li>
+          {/* Finance */}
+          <li>
             <div
-              onClick={() => togleMenu("Finance")}
-              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
-            cursor-pointer"
+              onClick={() => toggleMenu("Finance")}
+              className="flex items-center justify-between cursor-pointer hover:text-blue-400 hover:bg-gray-100 rounded-lg p-2"
             >
-              <div className="flex items-center gap-3">
+              <span className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faMoneyBill1Wave} />
                 Finance
-              </div>
+              </span>
               <FontAwesomeIcon icon={faChevronDown} />
             </div>
+
             {openMenu === "Finance" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
-                  <NavLink
-                    to="/invoice"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faFileInvoice} />
-                    Invoice
+                  <NavLink to="/invoice" className={linkClass}>
+                    <FontAwesomeIcon icon={faFileInvoice} /> Invoice
                   </NavLink>
-                  <NavLink
-                    to="/billing"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faReceipt} />
-                    Billing
+                  <NavLink to="/billing" className={linkClass}>
+                    <FontAwesomeIcon icon={faReceipt} /> Billing
                   </NavLink>
-                  <NavLink
-                    to="/payment"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faCreditCard} />
-                    Payment
+                  <NavLink to="/payment" className={linkClass}>
+                    <FontAwesomeIcon icon={faCreditCard} /> Payment
                   </NavLink>
                 </li>
               </ul>
             )}
           </li>
 
-           {/*Reports */}
-
-             <li>
+          {/* Reports */}
+          <li>
             <div
-              onClick={() => togleMenu("Report")}
-              className="flex items-center hover:text-blue-400 hover:bg-gray-100 rounded-lg p-1
-            cursor-pointer"
+              onClick={() => toggleMenu("Report")}
+              className="flex items-center justify-between cursor-pointer hover:text-blue-400 hover:bg-gray-100 rounded-lg p-2"
             >
-              <div className="flex items-center gap-3">
+              <span className="flex items-center gap-4">
                 <FontAwesomeIcon icon={faFileLines} />
                 Reports
-              </div>
+              </span>
               <FontAwesomeIcon icon={faChevronDown} />
             </div>
+
             {openMenu === "Report" && (
-              <ul className="ml-4 mt-2 space-y-1">
+              <ul className="mt-2 space-y-1">
                 <li>
-                  <NavLink
-                    to="/reports"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faFileLines} />
-                    Reports
+                  <NavLink to="/reports" className={linkClass}>
+                    <FontAwesomeIcon icon={faFileLines} /> Reports
                   </NavLink>
-                  <NavLink
-                    to="/account"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faUserCircle} />
-                    Account
+                  <NavLink to="/account" className={linkClass}>
+                    <FontAwesomeIcon icon={faUserCircle} /> Account
                   </NavLink>
-                  <NavLink
-                    to="/settings"
-                    className="hover:text-blue-400 flex gap-2 rounded-lg hover:bg-gray-100 p-1"
-                  >
-                    <FontAwesomeIcon icon={faGear} />
-                    Settings
+                  <NavLink to="/settings" className={linkClass}>
+                    <FontAwesomeIcon icon={faGear} /> Settings
                   </NavLink>
                 </li>
               </ul>
             )}
           </li>
+
         </ul>
+      </div>
+
+      {/* User Profile */}
+      <div className="mt-auto border-t p-3">
+        <div className="flex items-center rounded-lg p-2 justify-between bg-gray-100 w-full gap-2">
+          <img
+            src={profile}
+            alt="profile"
+            className="w-10 h-10 rounded-full object-cover shrink-0"
+          />
+
+          <div className="flex-1 min-w-0">
+            <h3 className="font-bold text-sm whitespace-nowrap">
+              Sharara Naderi
+            </h3>
+            <h4 className="text-gray-400 text-sm">Admin</h4>
+          </div>
+
+          <FontAwesomeIcon
+            icon={faChevronDown}
+            className="text-gray-400 text-sm cursor-pointer shrink-0"
+          />
+        </div>
       </div>
     </aside>
   );
