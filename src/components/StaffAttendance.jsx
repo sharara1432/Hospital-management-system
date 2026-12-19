@@ -1,4 +1,4 @@
-import { SAData } from "../data/DashData"
+import { SAData } from "../data/DashData.jsx";
 export default function StaffAttendance() {
   return (
     <div className=" bg-white shadow-sm rounded-lg border border-gray-200 hover:bg-gray-100">
