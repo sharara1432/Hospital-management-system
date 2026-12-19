@@ -1,4 +1,4 @@
-import { recentActivityData } from "../data/DashData";
+import { recentActivityData } from "../data/DashData.jsx";
 export default function RecentActivity() {
   return (
     <div className=" bg-white mt-5 shadow-sm rounded-lg border border-gray-200 ">
