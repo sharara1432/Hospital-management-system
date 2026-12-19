@@ -4,11 +4,12 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "ai": "node --env-file=.env server/server.js",
-    "db": "json-server --watch db.json --port 3001"
-  },
+  "dev": "vite",
+  "build": "vite build",
+  "ai": "node --env-file=.env server/server.js",
+  "db": "json-server --watch db.json --port 3001",
+  "patients": "node src/Server.js"
+},
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
